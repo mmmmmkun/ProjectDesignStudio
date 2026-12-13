@@ -1,0 +1,816 @@
+{
+  "name": "游戏内容编制",
+  "notes": [
+    "需要重新设计",
+    "等待讨论",
+    "调整数值",
+    "设计已定稿",
+    "已完成制作",
+    "需要特殊处理",
+    "等待美术资源",
+    "等待程序实现",
+    "待试玩",
+    "新想法",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "groups": [
+    {
+      "id": "6e4c6be9-b964-4b1c-811e-06237e8bd4f2",
+      "name": "节点",
+      "icon": "Map",
+      "sheets": [
+        {
+          "id": "b5fcf593-6931-4d2a-b93c-567c8dd3eb78",
+          "name": "战斗节点",
+          "cols": [
+            {
+              "id": "1a90ead8-bf6e-410f-ba28-96f9ea12df60",
+              "name": "节点名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "65ef743f-7bbc-4243-b860-644e1dad4916",
+              "name": "出现区域",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "松林",
+                "海岸",
+                "遗迹"
+              ],
+              "multi": false
+            },
+            {
+              "id": "756530d0-8d4c-4894-939d-89d9544b3b9a",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "d499ec44-977a-47e8-95a0-66cca85746ad",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        },
+        {
+          "id": "0e61bff1-8f67-4af6-bfe2-20374f019dc3",
+          "name": "普通事件",
+          "cols": [
+            {
+              "id": "dd6aaed1-e7e2-4308-beed-dd548e391485",
+              "name": "节点名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "1bab3d7a-4654-4eff-9b53-0b88603472e4",
+              "name": "出现区域",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "松林",
+                "海岸",
+                "遗迹"
+              ],
+              "multi": false
+            },
+            {
+              "id": "aea630e5-9460-4d47-9254-42d7d2e35bcd",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "5fc69fd2-1719-4724-bd2c-54ee4cd3ebc3",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        },
+        {
+          "id": "107bfb02-a94e-4215-bc29-be8792ed3f56",
+          "name": "特殊事件",
+          "cols": [
+            {
+              "id": "456f61f4-9276-4396-bb04-26b038b6e24c",
+              "name": "节点名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "502deab5-6a53-4eb5-8a3a-f245867ca441",
+              "name": "出现区域",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "松林",
+                "海岸",
+                "遗迹"
+              ],
+              "multi": false
+            },
+            {
+              "id": "1e58f47f-9d34-45ed-94c9-c5d1f45c9f21",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "fcb77dad-7b96-41e4-b990-1ac2532c9ad1",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "14af956e-f4f4-4f64-afde-cd3f92f1a5be",
+      "name": "角色",
+      "icon": "UsersRound",
+      "sheets": [
+        {
+          "id": "487692d0-dd96-479b-92a0-0bdd6f1ac469",
+          "name": "主角色",
+          "cols": [
+            {
+              "id": "da248fa1-7f96-4ba7-a994-792c85d0c366",
+              "name": "角色名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "66fffffa-1077-48c4-b8b9-3ab8f8e18453",
+              "name": "定位",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "先锋",
+                "辅助",
+                "输出",
+                "防御"
+              ],
+              "multi": false
+            },
+            {
+              "id": "e8114ecd-cea7-437a-abbd-4af3fb47323c",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "c477dae5-4284-4c06-98e2-871a737b6afe",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        },
+        {
+          "id": "af4f4874-26a9-4f4f-a5ce-5fd4d7a597da",
+          "name": "同伴",
+          "cols": [
+            {
+              "id": "05a50f7c-4e7b-4ef8-90bc-26897b7e63b9",
+              "name": "角色名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "cd0f8864-7848-40cd-b419-5e5ecf1268fa",
+              "name": "定位",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "先锋",
+                "辅助",
+                "输出",
+                "防御"
+              ],
+              "multi": false
+            },
+            {
+              "id": "989b9fa4-9d54-4e4b-8567-903034c4e28a",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "95731b7b-7daf-4c89-bc2f-7e163057d1b3",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        },
+        {
+          "id": "d7a605a8-1eae-4a02-909a-6ca79f396042",
+          "name": "普通敌人",
+          "cols": [
+            {
+              "id": "b68b4847-34e5-4be4-a18a-5ff447eb006f",
+              "name": "角色名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "a1b86e22-f065-4e2a-9f5f-cdfbd8af6381",
+              "name": "定位",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "先锋",
+                "辅助",
+                "输出",
+                "防御"
+              ],
+              "multi": false
+            },
+            {
+              "id": "f2a657f2-2e7f-4dd2-aa00-d028c02fdae9",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "50a606bd-7ce2-45ba-890f-8de22ebe2083",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        },
+        {
+          "id": "218af3ae-e403-4d2a-b4cd-1c3f876f36a3",
+          "name": "首领",
+          "cols": [
+            {
+              "id": "45d10f6d-dc85-4d58-a752-cdf6dba48f9d",
+              "name": "角色名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "d24ec706-5f34-461d-bf71-4696512b6009",
+              "name": "定位",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "先锋",
+                "辅助",
+                "输出",
+                "防御"
+              ],
+              "multi": false
+            },
+            {
+              "id": "a6d1f573-3413-4fd1-96f1-6cc0450b2f5a",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "c2979f26-94e0-4bbe-a467-0ce1b12f08f6",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "efbd656f-28d9-4ae4-af53-cc1f7b8cf681",
+      "name": "装备",
+      "icon": "Shield",
+      "sheets": [
+        {
+          "id": "1a1bc86d-907b-4e88-a390-9680fe32f05e",
+          "name": "普通装备",
+          "cols": [
+            {
+              "id": "d921be4e-f12b-42a8-b3ab-6e44755f6286",
+              "name": "装备名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "b08a29e6-c1c7-4dac-bbe1-bafdda310e65",
+              "name": "品质",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "普通",
+                "稀有",
+                "史诗",
+                "传说"
+              ],
+              "multi": false
+            },
+            {
+              "id": "3b1d0837-8ada-4ca4-ab3f-ffc9deddc38c",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "eb8da216-c52d-4e97-98b3-dbcd1ef562a2",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        },
+        {
+          "id": "56973c2c-55ab-4770-9051-6809173fa046",
+          "name": "特殊装备",
+          "cols": [
+            {
+              "id": "062ea808-6031-478d-9982-5568fd240fcd",
+              "name": "装备名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "33272db0-61bf-4896-9e19-7c06da6f6aff",
+              "name": "品质",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "普通",
+                "稀有",
+                "史诗",
+                "传说"
+              ],
+              "multi": false
+            },
+            {
+              "id": "ba221362-7a2a-428d-a01e-afbd940a1d13",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "846f7a25-1a76-4f88-8d3f-9a0f7c53d1f9",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "5c72dd99-d4db-4811-86e4-4f37e0000281",
+      "name": "技能",
+      "icon": "WandSparkles",
+      "sheets": [
+        {
+          "id": "c0f4e90c-37d1-4051-afba-2fac8a6872f1",
+          "name": "主动技能",
+          "cols": [
+            {
+              "id": "abaacfd1-1ee8-47ad-9110-b98c8628bc51",
+              "name": "技能名称",
+              "type": "text",
+              "width": 185,
+              "options": [],
+              "multi": false,
+              "icons": true
+            },
+            {
+              "id": "6509af86-0b52-49c3-a853-2ef8093a10ae",
+              "name": "品质",
+              "type": "tag",
+              "width": 118,
+              "options": [
+                "普通",
+                "稀有",
+                "史诗",
+                "传说"
+              ],
+              "multi": false
+            },
+            {
+              "id": "182e969d-6565-4a36-b292-315f297cd316",
+              "name": "技能标签",
+              "type": "tag",
+              "width": 172,
+              "options": [
+                "伤害",
+                "火焰",
+                "控制",
+                "群体",
+                "治疗",
+                "防御",
+                "增益",
+                "位移"
+              ],
+              "multi": true
+            },
+            {
+              "id": "01f2d469-1fb8-4846-8efc-d101315768bd",
+              "name": "行动点",
+              "type": "num",
+              "width": 111,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "c8e9b94c-48ca-442e-93f9-5d861637322a",
+              "name": "能量",
+              "type": "num",
+              "width": 100,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "73da6ec1-bad5-4554-afb0-ca8f7a77d3e0",
+              "name": "效果描述",
+              "type": "text",
+              "width": 295,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "3f283f52-ed72-4f57-9bb3-1d41f9171aa8",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 114,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        },
+        {
+          "id": "6d8d7f42-6d97-47e9-9910-671543be3021",
+          "name": "被动技能",
+          "cols": [
+            {
+              "id": "90058e30-5a68-4364-904e-640db89db01d",
+              "name": "技能名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "df85dadc-4627-467d-a4a6-946fa1d4afbf",
+              "name": "品质",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "普通",
+                "稀有",
+                "史诗",
+                "传说"
+              ],
+              "multi": false
+            },
+            {
+              "id": "5b7c592d-cc4e-420a-8e95-50d8f1652241",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "671e993a-04f3-458b-ad75-785db33b00dc",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        },
+        {
+          "id": "44509ea0-6d3a-4408-b0e6-5a06e265bc74",
+          "name": "特殊技能",
+          "cols": [
+            {
+              "id": "659b0386-145c-4035-b880-2124dec34c5a",
+              "name": "技能名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "eda9d080-389c-4692-b5a8-19df5cb9d544",
+              "name": "品质",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "普通",
+                "稀有",
+                "史诗",
+                "传说"
+              ],
+              "multi": false
+            },
+            {
+              "id": "071d7f68-6ebf-4092-971f-b7e92d5a39f1",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "5acc1673-c95d-42a2-bc7d-c688d3e3be30",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "08f244b6-5c07-434e-bb0c-44effcb7eb33",
+      "name": "道具",
+      "icon": "FlaskConical",
+      "sheets": [
+        {
+          "id": "c117975f-c919-45c5-8f43-bea599a03bbf",
+          "name": "消耗道具",
+          "cols": [
+            {
+              "id": "6694a580-6408-4a48-bfdd-b8ff577f0c8e",
+              "name": "道具名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "cc5f8152-e19b-4cd8-9ddc-1fc10c6b6f83",
+              "name": "品质",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "普通",
+                "稀有",
+                "史诗",
+                "传说"
+              ],
+              "multi": false
+            },
+            {
+              "id": "547c7aca-9262-4597-89fa-91ea13d93c33",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "37ebe19c-6825-470c-bf61-b84208350b71",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        },
+        {
+          "id": "7fff058e-6c88-4cc2-af5b-264c4d174043",
+          "name": "特殊道具",
+          "cols": [
+            {
+              "id": "038c3fa0-7016-44ae-91c6-57d4642b6e8d",
+              "name": "道具名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "b6855c92-5172-4048-b756-59c980b7ebdf",
+              "name": "品质",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "普通",
+                "稀有",
+                "史诗",
+                "传说"
+              ],
+              "multi": false
+            },
+            {
+              "id": "16f7c942-7537-4ad3-90ec-dbcc35e0450c",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "98bee256-1d6e-45c3-a96a-25823cc9d1b2",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "44215985-98f6-4555-9c41-d40b81bbaa63",
+      "name": "状态",
+      "icon": "Activity",
+      "sheets": [
+        {
+          "id": "b5f2cef0-8cea-4cfc-87f9-50d4b88e0500",
+          "name": "正面状态",
+          "cols": [
+            {
+              "id": "fa820f2c-eca5-4ece-aff9-fc9fcf04da86",
+              "name": "状态名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "7144ca91-026e-43f4-83cb-26dddb3e3de6",
+              "name": "持续方式",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "按轮",
+                "按次数"
+              ],
+              "multi": false
+            },
+            {
+              "id": "ef817277-6a0d-44a2-9146-97253380837f",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "210ff1e0-7505-4aba-8903-48ffe59e1612",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        },
+        {
+          "id": "65fd9bb6-9c3b-49f7-b984-b9d35cbc99c4",
+          "name": "负面状态",
+          "cols": [
+            {
+              "id": "2894309e-1a84-45ba-9066-3bddb3ca9268",
+              "name": "状态名称",
+              "type": "text",
+              "width": 205,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "1e306f18-426e-4ac2-ab9a-4e926bb6a521",
+              "name": "持续方式",
+              "type": "tag",
+              "width": 152,
+              "options": [
+                "按轮",
+                "按次数"
+              ],
+              "multi": false
+            },
+            {
+              "id": "4c32075b-bb8d-42dd-a18a-eadc95fc88eb",
+              "name": "设计说明",
+              "type": "text",
+              "width": 460,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "b58bd38c-0d77-4625-bfd4-45ea47b40e29",
+              "name": "已定稿",
+              "type": "bool",
+              "width": 122,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "freeze": 1,
+          "rows": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+/* 图标只使用离线矢量。预览缩略图不会改变打包原件。 */
+.symbolbtn {
+  align-self: center;
+}
+.symbolbtn.vacant {
+  color: var(--muted);
+  border: 1px dashed var(--lineStrong);
+}
+.symbolbtn:hover {
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.pickergrid,
+.tonegrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: 5px 9px 11px;
+  gap: 6px;
+}
+.pickergrid button {
+  height: 39px;
+  border-radius: 7px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+}
+.pickergrid svg {
+  width: 20px;
+  height: 20px;
+}
+.pickergrid button.chosen {
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 1px #81adfa55;
+}
+.tonegrid {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0 0 6px;
+}
+.tonegrid button {
+  height: 21px;
+  border-radius: 5px;
+}
+.tonegrid button:hover,
+.tonegrid [aria-pressed='true'] {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 1px;
+}
+.tonegrid svg {
+  width: 15px;
+  height: 15px;
+  color: #152236;
+  stroke-width: 3;
+}
+.popup .foot {
+  padding: 10px 6px 4px;
+}
+.cell.image {
+  cursor: pointer;
+}
+.cell.image .content {
+  padding: 3px 10px;
+}
+.thumb,
+.attach,
+.mode,
+.sumhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.attach,
+.thumb {
+  font-size: 12px;
+  color: var(--sub);
+}
+.thumb {
+  width: 100%;
+}
+.attach {
+  color: var(--muted);
+}
+.attach svg,
+.thumb svg {
+  width: 15px;
+}
+.thumb svg {
+  margin-left: auto;
+  color: var(--blue);
+}
+.thumb img {
+  flex: none;
+  width: calc(var(--rh) - 10px);
+  height: calc(var(--rh) - 10px);
+  object-fit: contain;
+  border: 1px solid var(--lineStrong);
+  border-radius: 5px;
+  background: var(--canvas);
+}
+.thumb.missing,
+.thumb.missing svg {
+  color: #eab093;
+}
+header .mediaBtn {
+  -webkit-app-region: no-drag;
+  margin: 0 12px;
+  color: var(--sub);
+  border: 1px solid var(--edge);
+  padding: 0 10px;
+  height: 29px;
+  font-size: 12px;
+}
+.mediaBtn svg {
+  width: 15px;
+}
+.resbody {
+  gap: 13px;
+  line-height: 1.65;
+}
+.sumhead {
+  font-size: 14px;
+}
+.sumhead > svg {
+  color: var(--blue);
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.32fr;
+  gap: 10px;
+}
+.stats div {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+.stats span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.stats b {
+  display: block;
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.resops {
+  display: grid;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+}
+.resops > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+}
+.resops > div + div {
+  border-top: 1px solid var(--edge);
+}
+.resops b {
+  font-size: 13px;
+  font-weight: 500;
+}
+.resops small {
+  display: block;
+  color: var(--muted);
+}
+.resops .soft {
+  min-width: 124px;
+}
+.zoom {
+  display: grid;
+  place-items: center;
+  height: clamp(135px, 31vh, 350px);
+  border-radius: 9px;
+  overflow: hidden;
+  background: repeating-conic-gradient(var(--panel) 0% 25%, var(--canvas) 0% 50%) 50% / 22px 22px;
+}
+.zoom img {
+  width: 100%;
+  height: clamp(135px, 31vh, 350px);
+  object-fit: contain;
+}
+.details {
+  margin-top: -7px;
+  color: var(--muted);
+  font-size: 12px;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.mode {
+  font-size: 12px;
+  font-weight: 500;
+  flex: none;
+  color: var(--blue);
+  background: var(--tint);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.mode.packed {
+  background: #233e3d;
+  color: #81cbb5;
+}
+.mode svg {
+  height: 14px;
+}
+.receipt,
+.warning,
+.resbody .err {
+  padding: 9px 13px;
+  font-size: 12px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.receipt {
+  background: #233e3d;
+  color: #96dac5;
+}
+.warning,
+.resbody .err {
+  background: #3b302a;
+  color: #f4bf94;
+}
+@media (max-width: 1120px) {
+  header .mediaBtn {
+    margin: 0 3px;
+  }
+  header .branding {
+    display: none;
+  }
+  header .project {
+    max-width: 22vw;
+  }
+}

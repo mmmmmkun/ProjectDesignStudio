@@ -1,0 +1,264 @@
+/* 固定表头保留序号菜单。列宽完全由用户控制，末尾只保留条目菜单。 */
+.grid {
+  overflow-anchor: none;
+}
+.grid th.seq .addcol {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  padding: 0;
+  color: var(--blue);
+  border-right: 1px solid var(--edge);
+}
+.grid th.seq .head {
+  margin-left: 34px;
+  width: calc(100% - 34px);
+  gap: 3px;
+  padding: 0 2px;
+}
+.grid th.seq .head svg {
+  margin: 0;
+  width: 12px;
+}
+.grid .spacer td {
+  padding: 0;
+  border: none;
+  background: var(--paper);
+}
+.grid .index {
+  touch-action: none;
+}
+.movingRow,
+.movingRow * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+.moveHint {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  background: var(--panel);
+  border: 1px solid var(--blue);
+  padding: 7px 11px;
+  color: var(--ink);
+  font-size: 12px;
+  box-shadow: 0 5px 15px #0003;
+  z-index: 90;
+  border-radius: 7px;
+}
+.moveHint[hidden] {
+  display: none;
+}
+.grid tr[data-drop='swap'] td {
+  background: var(--tint);
+}
+.grid tr[data-drop='swap'] td.seq {
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.grid tr[data-drop='before'] td {
+  box-shadow: inset 0 3px var(--blue);
+}
+.grid tr[data-drop='after'] td {
+  box-shadow: inset 0 -3px var(--blue);
+}
+.grid tr[data-drop='before'] .seq:after,
+.grid tr[data-drop='after'] .seq:after {
+  content: '';
+  position: absolute;
+  background: var(--blue);
+  left: 1px;
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+}
+.grid tr[data-drop='before'] .seq:after {
+  top: -3px;
+}
+.grid tr[data-drop='after'] .seq:after {
+  bottom: -3px;
+}
+.grid .cell.date {
+  cursor: pointer;
+}
+.dateValue {
+  display: flex;
+  gap: 7px;
+  font-size: inherit;
+  min-width: 0;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dateValue svg {
+  color: var(--muted);
+  width: 15px;
+}
+.fields .filterIcons {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.fields .filterIcons button {
+  height: 33px;
+}
+.pickergrid button {
+  height: 34px;
+}
+.calendar {
+  padding: 6px 8px 4px;
+}
+.calendarNav,
+.calendarActions,
+.dateCondition {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.calendarNav {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.calendar input,
+.calendarText {
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  height: 32px;
+  text-align: center;
+  padding: 0 6px;
+}
+.calendar input[type='month'] {
+  width: 176px;
+}
+.calendar .calendarText {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  margin: 10px 0 7px;
+}
+.calendar input:focus {
+  border-color: var(--blue);
+  outline: 0;
+}
+.calendarDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.calendarDays small {
+  color: var(--muted);
+  text-align: center;
+  line-height: 24px;
+}
+.calendarDays button {
+  height: 30px;
+  padding: 0;
+  font-size: 13px;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+}
+.calendarDays .outside {
+  color: var(--muted);
+  opacity: 0.68;
+}
+.calendarDays button[aria-current='date'] {
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.calendarDays button[aria-pressed='true'],
+.dateCondition button[aria-pressed='true'] {
+  color: white;
+  background: var(--blue);
+  opacity: 1;
+}
+.calendarActions button {
+  font-size: 12px;
+  padding: 0 8px;
+  height: 31px;
+}
+.invalidDate {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--error);
+}
+.dateCondition {
+  margin-top: 6px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.fields .dateCondition input {
+  width: 160px;
+  flex: 0 1 160px;
+}
+.dateCondition button {
+  padding: 0 10px;
+  white-space: nowrap;
+}
+.generalPrefs .destination {
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  user-select: text;
+}
+.generalPrefs .inline {
+  flex-wrap: wrap;
+}
+.generalPrefs select {
+  width: 100%;
+  margin: 6px 0 12px;
+}
+[data-mode='dark'] input[type='month'],
+[data-mode='dark'] input[type='date'] {
+  color-scheme: dark;
+}
+@media (max-width: 600px) {
+  .calendarDays button {
+    height: 25px;
+  }
+}
+
+/* 长模板列表独立滚动，始终保留浏览与确认按钮。 */
+.templateHint {
+  margin: 0;
+  padding: 18px 22px 12px;
+  color: var(--sub);
+  line-height: 1.6;
+}
+.templateOptions {
+  display: grid;
+  gap: 8px;
+  max-height: 340px;
+  overflow: auto;
+  padding: 3px 22px 20px;
+}
+.templateOptions label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.templateOptions label:hover {
+  background: var(--hover);
+}
+.templateOptions label:has(:checked) {
+  border-color: var(--blue);
+  background: var(--tint);
+}
+.templateOptions svg {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.templateOptions span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.templateOptions input {
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}

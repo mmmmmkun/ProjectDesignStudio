@@ -1,0 +1,38 @@
+# Local builds and reproducible dependencies
+/Build/
+/Release/
+target/
+node_modules/
+/Source/dist/
+/Source/gen/
+/Source/icons/studio.ico
+*.zip
+*.log
+*.tmp
+*.pdb
+
+# Local validation and project data
+/Docs/Evidence/
+/Docs/验证记录.md
+Backups/
+*.gdesign
+!/Examples/星港旅记.gdesign
+*.gdesign-*
+*.sqlite
+*.sqlite-*
+*.db
+*.xlsx
+preferences.json
+WebView2/
+.env
+.env.*
+*.key
+*.pfx
+
+# Editor and OS settings
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

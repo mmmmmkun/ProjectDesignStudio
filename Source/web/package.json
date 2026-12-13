@@ -1,0 +1,23 @@
+{
+  "name": "design-studio-web",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "项目编制工坊",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node ../../Tests/workshop.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "lucide-react": "1.91.0",
+    "playwright-core": "1.66.0",
+    "pngjs": "7.0.0",
+    "prettier": "3.10.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "saxes": "6.0.0",
+    "@noble/hashes": "1.8.0"
+  }
+}

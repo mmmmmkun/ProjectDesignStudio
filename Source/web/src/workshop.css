@@ -1,0 +1,364 @@
+/* 偏好与持久化状态。 */
+header button.save {
+  padding: 6px;
+  white-space: nowrap;
+}
+header button.save.pending,
+.save.pending svg,
+.backupAlert {
+  color: #dfa958;
+}
+html[data-mode='light'] button.save.pending,
+html[data-mode='light'] .save.pending svg,
+html[data-mode='light'] .backupAlert {
+  color: #956013;
+}
+.backupAlert {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 6px;
+  background: var(--panel);
+  font-size: 13px;
+}
+.backupAlert button {
+  color: var(--blue);
+}
+.segments {
+  display: inline-flex;
+  gap: 3px;
+  background: var(--canvas);
+  padding: 3px;
+  border-radius: 8px;
+  align-self: center;
+}
+.segments button {
+  padding: 6px 17px;
+  font-size: 13px;
+  color: var(--muted);
+  border: 1px solid transparent;
+}
+.segments button[aria-pressed='true'] {
+  background: var(--tint);
+  border-color: var(--rim);
+  color: var(--blue);
+}
+.prefTabs {
+  margin: 15px 22px 0;
+  align-self: flex-start;
+}
+.fields.storage label.between {
+  flex-direction: row;
+  align-items: center;
+}
+.fields .noteGrid label {
+  display: grid;
+}
+td.cell.article .emptyhint {
+  opacity: 0.82;
+}
+.fields.storage {
+  display: flex;
+  align-items: stretch;
+  gap: 15px;
+}
+.storage section {
+  display: grid;
+  align-items: center;
+  gap: 11px;
+}
+.storage section + section {
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.storage .between input,
+.storage select {
+  width: 165px;
+}
+.destination {
+  background: var(--canvas);
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.65;
+  word-break: break-all;
+  user-select: text;
+  color: var(--sub);
+}
+.folderActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.folderActions .minor {
+  font-size: 12px;
+  padding: 0 9px;
+}
+/* 单元格、图标注释和组合筛选。 */
+td.cell.article .content {
+  cursor: pointer;
+}
+.articleName {
+  color: var(--blue);
+  font-weight: 500;
+}
+.iconLegend {
+  font-size: 12px;
+  padding: 8px;
+  color: var(--sub);
+  gap: 7px;
+}
+.iconRule {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.rule .iconRule .between select {
+  max-width: 65%;
+  width: 54%;
+  flex: none;
+}
+.rule .iconRule input[type='checkbox'] {
+  width: 15px;
+  flex: none;
+}
+.filterIcons {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+}
+.filterIcons button {
+  height: 36px;
+  background: var(--canvas);
+  border: 1px solid var(--edge);
+  position: relative;
+}
+.filterIcons .tinyCheck {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 11px;
+  height: 11px;
+  color: var(--blue);
+}
+.filterIcons button.chosen {
+  border-color: var(--blue);
+  background: var(--tint);
+}
+.noteGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 20px;
+}
+.noteGrid label {
+  display: grid;
+  grid-template-columns: 18px 64px minmax(0, 1fr);
+  gap: 5px;
+  align-items: center;
+}
+.noteGrid input {
+  min-width: 0;
+  font-size: 12px;
+}
+html[data-mode='light'] :is(.noteGrid, .filterIcons) svg {
+  filter: brightness(0.72);
+}
+/* 文章编辑与阅读共用纸面边距，使用项目主题。 */
+.writerShield {
+  position: fixed;
+  inset: 0;
+  z-index: 112;
+  background: #02071113;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding: 22px;
+}
+.writerShield button {
+  box-shadow: 0 8px 32px #0003;
+}
+.writer {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100vh;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.writerTop,
+.writerTools,
+.writerFoot,
+.formatters,
+.writerFind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.writerTop,
+.writerFoot,
+.writerTools {
+  flex: none;
+  padding: 11px 23px;
+}
+.writerTop > svg {
+  color: var(--blue);
+}
+.writerTop b {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--sub);
+}
+.writerTools {
+  background: var(--panel);
+  gap: 6px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--edge);
+  padding-block: 8px;
+}
+.formatters {
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.formatters button {
+  font-size: 12px;
+  font-weight: 600;
+}
+.formatters button:nth-child(2),
+.formatters button:nth-child(5),
+.formatters button:nth-child(8) {
+  margin-right: 9px;
+}
+.writerFind {
+  background: var(--canvas);
+  padding: 0 4px 0 10px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  color: var(--muted);
+  gap: 3px;
+}
+.writerFind input {
+  background: transparent;
+  border: none;
+  padding: 5px;
+  font-size: 13px;
+  width: 123px;
+}
+.writerFind button {
+  width: 24px;
+}
+.writerPaper {
+  width: min(100%, 920px);
+  background: var(--paper);
+  margin: 0 auto;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  --inset: clamp(24px, 7vw, 78px);
+}
+.writerTitle,
+.writerBody {
+  outline: 0;
+  resize: none;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  user-select: text;
+  width: 100%;
+}
+.writerTitle {
+  padding: 0 0 16px;
+  margin: clamp(18px, 4vh, 36px) var(--inset) 0;
+  font-size: clamp(21px, 3vw, 29px);
+  font-weight: 600;
+  border-bottom: 1px solid var(--edge);
+  width: calc(100% - 2 * var(--inset));
+}
+.writerBody,
+.prose {
+  font-size: 16px;
+  line-height: 1.95;
+  padding: 22px var(--inset) 45px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.writerBody::placeholder,
+.writerTitle::placeholder {
+  color: var(--muted);
+}
+.prose p,
+.prose li {
+  min-height: 1.2em;
+  white-space: pre-wrap;
+}
+.prose h1,
+.prose h2,
+.prose h3 {
+  line-height: 1.45;
+  margin: 1.1em 0 0.5em;
+}
+.prose h1 {
+  font-size: 24px;
+}
+.prose h2 {
+  font-size: 20px;
+}
+.prose h3 {
+  font-size: 17px;
+  color: var(--blue);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--lineStrong);
+  margin: 20px 0;
+}
+.prose ul,
+.prose ol {
+  margin: 0.4em 0;
+  padding-left: 24px;
+}
+.writerFoot {
+  font-size: 13px;
+  color: var(--sub);
+  gap: 12px;
+  border-top: 1px solid var(--edge);
+}
+.writerFoot > span:first-child {
+  white-space: nowrap;
+}
+.writerFoot [role='status'] {
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .writerTop,
+  .writerFoot,
+  .writerTools {
+    padding: 8px 12px;
+  }
+  .writerFind {
+    margin-left: auto;
+  }
+  .noteGrid {
+    grid-template-columns: 1fr;
+  }
+  .filterIcons {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .writerFind input {
+    width: 100px;
+  }
+}

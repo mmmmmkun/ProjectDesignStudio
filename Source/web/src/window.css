@@ -1,0 +1,30 @@
+header {
+  position: relative;
+}
+header .win-buttons {
+  position: absolute;
+  display: flex;
+  top: 0;
+  right: 0;
+  height: 46px;
+}
+header .win-buttons button {
+  width: 44px;
+  border-radius: 0;
+  color: var(--sub);
+}
+header .win-buttons button:last-child:hover {
+  background: #bf444b;
+  color: #fff;
+}
+header .win-buttons button svg {
+  height: 14px;
+  width: 14px;
+}
+header .win-buttons button:nth-child(2) svg {
+  height: 12px;
+  width: 12px;
+}
+body {
+  overscroll-behavior: none;
+}

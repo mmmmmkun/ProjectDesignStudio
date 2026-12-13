@@ -1,0 +1,237 @@
+{
+  "name": "项目任务管理",
+  "notes": [
+    "待处理",
+    "进行中",
+    "待确认",
+    "已完成",
+    "阻塞",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "iconNotes": {
+    "Flag": "里程碑",
+    "Triangle": "需要关注",
+    "Diamond": "重要事项",
+    "Check": "已确认"
+  },
+  "groups": [
+    {
+      "name": "项目任务",
+      "id": "7f6a03c0-8ecf-44f4-b9e4-fce0224b9c70",
+      "icon": "Folder",
+      "sheets": [
+        {
+          "name": "任务清单",
+          "id": "aaea6c6a-260d-4bb2-9247-65840d784b4c",
+          "cols": [
+            {
+              "id": "904b06cd-6a46-49df-b249-2aeaa13c28ca",
+              "name": "事项",
+              "type": "text",
+              "width": 220,
+              "options": [],
+              "multi": false,
+              "icons": true
+            },
+            {
+              "id": "3f8975c6-1a7b-450f-be97-1032b4217cf7",
+              "name": "负责人",
+              "type": "text",
+              "width": 120,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "cf4c12dd-e65e-43ef-a4ff-d3171028c894",
+              "name": "优先级",
+              "type": "tag",
+              "width": 130,
+              "options": [
+                "高",
+                "中",
+                "低"
+              ],
+              "multi": false
+            },
+            {
+              "id": "47fd2991-ff5b-48a4-a0a4-58cdd9333867",
+              "name": "创建日期",
+              "type": "date",
+              "width": 155,
+              "options": [],
+              "multi": false,
+              "defaultToday": true
+            },
+            {
+              "id": "acd25b11-765f-461a-81ac-5a18503a17c0",
+              "name": "预计完成日期",
+              "type": "date",
+              "width": 165,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "d879e291-caf8-4a7b-93df-59ad9fb1a34f",
+              "name": "已完成",
+              "type": "bool",
+              "width": 120,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "b811ac9b-e47a-4edf-840e-3139f635ab0e",
+              "name": "工作说明",
+              "type": "article",
+              "width": 235,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "rows": [],
+          "freeze": 1
+        },
+        {
+          "name": "里程碑",
+          "id": "5675f35f-daa6-4a77-82ee-2eb06005bb6f",
+          "cols": [
+            {
+              "id": "38ae58c1-fdb3-4fe2-8470-f1c237e9147b",
+              "name": "事项",
+              "type": "text",
+              "width": 220,
+              "options": [],
+              "multi": false,
+              "icons": true
+            },
+            {
+              "id": "95a65b58-767b-4e64-97a4-c5e663cafad1",
+              "name": "负责人",
+              "type": "text",
+              "width": 120,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "008982a6-f1d2-4797-a81e-4c84d5fef173",
+              "name": "优先级",
+              "type": "tag",
+              "width": 130,
+              "options": [
+                "高",
+                "中",
+                "低"
+              ],
+              "multi": false
+            },
+            {
+              "id": "efb514de-6c51-470d-8812-39118f31f5fd",
+              "name": "创建日期",
+              "type": "date",
+              "width": 155,
+              "options": [],
+              "multi": false,
+              "defaultToday": true
+            },
+            {
+              "id": "b6a91fe7-8890-4fe8-9b60-f5ac2a568812",
+              "name": "预计完成日期",
+              "type": "date",
+              "width": 165,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "42b04be1-0c69-4323-a139-9adf1ceeebbc",
+              "name": "已完成",
+              "type": "bool",
+              "width": 120,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "f8e96c89-2e2b-451f-a7cc-71d6fea9d082",
+              "name": "工作说明",
+              "type": "article",
+              "width": 235,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "rows": [],
+          "freeze": 1
+        }
+      ]
+    },
+    {
+      "name": "会议记录",
+      "id": "4c6008ad-7c26-4a6b-8d50-553eca626b32",
+      "icon": "Folder",
+      "sheets": [
+        {
+          "name": "会议纪要",
+          "id": "77c9a7ac-b00c-4d80-a0c5-1610c4bc411b",
+          "cols": [
+            {
+              "id": "9bdd6687-692b-46f2-ae7e-a75001c75543",
+              "name": "主题",
+              "type": "text",
+              "width": 235,
+              "options": [],
+              "multi": false,
+              "icons": true
+            },
+            {
+              "id": "d0a38bc6-9e21-4fa1-b296-fe6f43de1ef9",
+              "name": "日期",
+              "type": "date",
+              "width": 155,
+              "options": [],
+              "multi": false,
+              "defaultToday": true
+            },
+            {
+              "id": "554ee982-4cd4-4aa9-811b-23f953f2d17b",
+              "name": "记录人",
+              "type": "text",
+              "width": 120,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "e7880550-8fcc-4877-9223-bd25edf36b01",
+              "name": "内容",
+              "type": "article",
+              "width": 315,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "45c87f8c-585e-477f-8342-36e1c18bc26f",
+              "name": "需要跟进",
+              "type": "bool",
+              "width": 140,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "rows": [],
+          "freeze": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "name": "产品需求管理",
+  "notes": [
+    "待处理",
+    "进行中",
+    "待确认",
+    "已完成",
+    "阻塞",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "iconNotes": {
+    "Flag": "里程碑",
+    "Triangle": "需要关注",
+    "Diamond": "重要事项",
+    "Check": "已确认"
+  },
+  "groups": [
+    {
+      "name": "产品需求",
+      "id": "9d72e563-c1d1-4bb6-907b-a5915a8863c3",
+      "icon": "Folder",
+      "sheets": [
+        {
+          "name": "需求池",
+          "id": "8e46e704-8be9-4eb2-b136-7ee80a47dcf5",
+          "cols": [
+            {
+              "id": "9064f454-d62f-420f-a93d-14cd67a494e7",
+              "name": "需求名称",
+              "type": "text",
+              "width": 240,
+              "options": [],
+              "multi": false,
+              "icons": true
+            },
+            {
+              "id": "969542ae-c3cd-4214-8e29-d6b69262176a",
+              "name": "负责人",
+              "type": "text",
+              "width": 128,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "2cb71ea2-3f5a-4ef1-b998-04a9d9a9ec7b",
+              "name": "状态",
+              "type": "tag",
+              "width": 135,
+              "options": [
+                "待评审",
+                "已确认",
+                "开发中",
+                "待验收",
+                "已交付",
+                "暂缓"
+              ],
+              "multi": false
+            },
+            {
+              "id": "be9fdb69-4186-419e-b28b-4ff299dd7e93",
+              "name": "计划交付",
+              "type": "date",
+              "width": 165,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "1fa6ce37-59e9-4636-9b66-ad131a0ae62d",
+              "name": "需求说明",
+              "type": "article",
+              "width": 215,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "5d1ea3a6-7683-40f4-974f-8caea7590dd7",
+              "name": "验收标准",
+              "type": "article",
+              "width": 215,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "68f865b4-62ee-4ca5-8790-62bba134b3d0",
+              "name": "已验收",
+              "type": "bool",
+              "width": 110,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "rows": [],
+          "freeze": 1
+        },
+        {
+          "name": "版本计划",
+          "id": "924fa9af-2027-455a-b032-4c5ade4f0b7b",
+          "cols": [
+            {
+              "id": "2ea38cae-355a-49ee-8929-77ccfb0b82ee",
+              "name": "需求名称",
+              "type": "text",
+              "width": 240,
+              "options": [],
+              "multi": false,
+              "icons": true
+            },
+            {
+              "id": "748b0d69-6a4f-44b8-80f9-ea9a98dc0f5b",
+              "name": "负责人",
+              "type": "text",
+              "width": 128,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "a21f21d4-e9df-46e9-976c-a4e403f7d1ab",
+              "name": "状态",
+              "type": "tag",
+              "width": 135,
+              "options": [
+                "待评审",
+                "已确认",
+                "开发中",
+                "待验收",
+                "已交付",
+                "暂缓"
+              ],
+              "multi": false
+            },
+            {
+              "id": "94995d9c-b4f6-4506-8e40-9486dbd20674",
+              "name": "计划交付",
+              "type": "date",
+              "width": 165,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "9167953d-6232-4496-bf80-c049bfcdfe95",
+              "name": "需求说明",
+              "type": "article",
+              "width": 215,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "c5c38395-c481-4faa-82da-251ce51f5c48",
+              "name": "验收标准",
+              "type": "article",
+              "width": 215,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "a72b2778-8d8a-411f-b520-bc442e57e15e",
+              "name": "已验收",
+              "type": "bool",
+              "width": 110,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "rows": [],
+          "freeze": 1
+        }
+      ]
+    },
+    {
+      "name": "评审记录",
+      "id": "cb9d9b82-6d08-4b64-8d65-54e84ad4da0f",
+      "icon": "Folder",
+      "sheets": [
+        {
+          "name": "评审纪要",
+          "id": "77b9d41a-9be3-46b3-8640-f0cce0029618",
+          "cols": [
+            {
+              "id": "59a091b7-c5c3-4780-b7d7-a3fed40d5409",
+              "name": "主题",
+              "type": "text",
+              "width": 235,
+              "options": [],
+              "multi": false,
+              "icons": true
+            },
+            {
+              "id": "968b0ba4-96f0-416b-80f7-cb880865e3c4",
+              "name": "日期",
+              "type": "date",
+              "width": 155,
+              "options": [],
+              "multi": false,
+              "defaultToday": true
+            },
+            {
+              "id": "ae46f22d-436c-467a-bed2-07186674b3ce",
+              "name": "记录人",
+              "type": "text",
+              "width": 120,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "3b28fffb-7bdc-4a6d-935b-9a68f8e994fc",
+              "name": "内容",
+              "type": "article",
+              "width": 315,
+              "options": [],
+              "multi": false
+            },
+            {
+              "id": "7d28475e-52dd-46f5-b3b7-c53e263e522d",
+              "name": "需要跟进",
+              "type": "bool",
+              "width": 140,
+              "options": [],
+              "multi": false
+            }
+          ],
+          "rows": [],
+          "freeze": 1
+        }
+      ]
+    }
+  ]
+}

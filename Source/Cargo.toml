@@ -1,0 +1,38 @@
+[package]
+name="design-studio"
+version="1.0.0"
+edition="2021"
+description="项目编制工坊"
+license="MIT"
+build="build.rs"
+
+[build-dependencies]
+tauri-build = {version="2",features=[]}
+
+[dependencies]
+tauri = {version="2",features=[]}
+tauri-plugin-single-instance="2"
+serde_json={version="1",features=["preserve_order","float_roundtrip"]}
+rusqlite={version="0.37",features=["bundled","limits","blob"]}
+rfd={version="0.15",default-features=false}
+uuid={version="1",features=["v4"]}
+base64="0.22"
+sha2="0.10"
+image={version="0.25",default-features=false,features=["png","jpeg"]}
+time={version="0.3",features=["formatting","macros"]}
+windows-sys={version="0.61",features=["Win32_Storage_FileSystem" ,"Win32_Foundation"]}
+
+[features]
+default=["custom-protocol"]
+custom-protocol=["tauri/custom-protocol"]
+acceptance=[]
+
+[profile.release]
+opt-level="s"
+strip="symbols"
+panic="abort"
+codegen-units=8
+lto=false
+
+[profile.dev]
+debug=0

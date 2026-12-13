@@ -1,0 +1,446 @@
+/* 主题颜色在窗口级生效，项目内的色号、图标和标签保持独立。 */
+:root {
+  --edge: color-mix(in srgb, var(--ink) var(--stroke), var(--paper));
+  --lineStrong: color-mix(in srgb, var(--ink) 32%, var(--panel));
+  --soft: color-mix(in srgb, var(--ink) 7%, var(--panel));
+  --hover: color-mix(in srgb, var(--ink) 9%, var(--paper));
+  --sub: color-mix(in srgb, var(--ink) 70%, var(--muted));
+  --tint: color-mix(in srgb, var(--focus) 21%, var(--paper));
+  --rim: color-mix(in srgb, var(--blue) 36%, var(--paper));
+  --error: #ed999c;
+  --faint: var(--muted);
+}
+:root[data-mode='light'] {
+  --error: #9b333d;
+}
+[data-mode='light'] .save svg {
+  color: #347b60;
+}
+[data-mode='light'] .index span {
+  color: var(--ink) !important;
+}
+[data-mode='light'] span.tag {
+  color: color-mix(in srgb, var(--tag-color) 32%, #111820);
+  background-color: color-mix(in srgb, var(--tag-color) 30%, transparent);
+  border-color: color-mix(in srgb, var(--tag-color) 55%, transparent);
+}
+[data-mode='light'] .index span[style] {
+  box-shadow: inset 4px 0 0 var(--swatch);
+  background: color-mix(in srgb, var(--swatch) 28%, var(--paper)) !important;
+  filter: saturate(1.23);
+}
+[data-mode='light'] .symbolbtn:not(.vacant) {
+  filter: brightness(0.72);
+}
+.topnav .tab.active {
+  background: linear-gradient(transparent, var(--tint));
+}
+.primary:hover:not(:disabled),
+.dangerBtn:hover:not(:disabled) {
+  color: white;
+  filter: brightness(1.09);
+}
+.subnav .active small,
+.tool.active small {
+  color: var(--ink);
+}
+.grid table,
+.grid .num .content,
+.grid .text:not(.first) .content,
+.grid .incell {
+  font-size: var(--type);
+}
+.grid span.tag {
+  font-size: max(11px, calc(var(--type) - 2px));
+}
+.grid .thumb img {
+  width: var(--pic);
+  height: var(--pic);
+}
+.grid .thumb {
+  max-height: none;
+}
+.cell.inrange {
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--rim);
+}
+.cell.picked {
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+.rowResize {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  cursor: row-resize;
+}
+.rowResize:hover {
+  background: var(--focus);
+}
+.saveError {
+  background: #763b40;
+  padding: 8px 16px;
+  color: white;
+}
+.saveError button {
+  padding: 3px 12px;
+  margin-left: 12px;
+  background: #fff2;
+}
+.grid td.seq .index {
+  cursor: grab;
+}
+.grid td.seq .index:active {
+  cursor: grabbing;
+}
+.themes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.themes button {
+  padding: 6px 6px 8px;
+  flex-direction: column;
+  font-size: 12px;
+  border: 1px solid var(--edge);
+  background: var(--soft);
+}
+.themes button span {
+  display: grid;
+  border-radius: 4px;
+  padding: 7px 6px;
+  gap: 6px;
+  width: 100%;
+  outline: 1px solid var(--edge);
+}
+.themes button i {
+  height: 4px;
+  width: 68%;
+  border-radius: 2px;
+}
+.themes button i:last-child {
+  opacity: 0.57;
+  width: 89%;
+}
+.themes button.chosen,
+.prefs .chosen {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.prefs .sw {
+  height: 23px;
+  width: 23px;
+  border-radius: 50%;
+  color: white;
+}
+.prefs .sw.selected {
+  outline: 1px solid var(--blue);
+  outline-offset: 2px;
+}
+.prefs .inline.colors {
+  flex-wrap: wrap;
+  gap: 13px;
+}
+.prefs input[type='color'] {
+  width: 40px;
+  min-height: 28px;
+  height: 28px;
+  padding: 2px;
+}
+.prefcols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 26px;
+}
+.prefcols label:not(.inline) {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+.prefcols select {
+  width: 150px;
+}
+.prefs .rangefield input {
+  width: 110px;
+  accent-color: var(--focus);
+  padding: 0;
+  border: none;
+}
+.rangefield .inline > span {
+  min-width: 43px;
+  text-align: right;
+  color: var(--ink);
+}
+.fields .fileitem {
+  padding: 10px 14px;
+  border: 1px solid var(--edge);
+  justify-content: flex-start;
+  gap: 14px;
+  text-align: left;
+}
+.fileitem span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.fileitem small,
+.fileitem b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fileitem svg {
+  color: var(--blue);
+}
+.filepath {
+  word-break: break-all;
+  color: var(--muted);
+  user-select: text;
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.numbers span {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  color: var(--muted);
+}
+.numbers b {
+  font-size: 22px;
+  color: var(--ink);
+}
+.reportlist {
+  max-height: 35vh;
+  overflow: auto;
+  user-select: text;
+  background: var(--canvas);
+  border: 1px solid var(--edge);
+  padding: 6px 14px;
+  border-radius: 6px;
+  flex: none;
+}
+.reportlist div {
+  padding: 8px 2px;
+  overflow-wrap: anywhere;
+}
+.reportlist div + div {
+  border-top: 1px solid var(--edge);
+}
+.popnote,
+.muted {
+  line-height: 1.65;
+}
+.toast {
+  overflow-wrap: anywhere;
+  max-width: 85vw;
+}
+header .project {
+  max-width: min(31vw, calc(100vw - 690px));
+}
+header {
+  padding-right: max(150px, calc(100vw - env(titlebar-area-width, 100vw) + 12px));
+}
+.modal form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.modal form .foot,
+.modal .modalhead,
+.modal .foot {
+  flex-shrink: 0;
+}
+html[data-mode='light'] .pickergrid svg {
+  filter: brightness(0.68);
+}
+@media (min-width: 1061px) and (max-width: 1160px) {
+  header .project {
+    max-width: 27vw;
+  }
+}
+
+@media (max-width: 920px) {
+  .bar {
+    padding-right: 9px;
+    gap: 0;
+  }
+  .bar .search {
+    width: 160px;
+    min-width: 90px;
+  }
+  .bar kbd,
+  .bar .mini,
+  footer .cursorpos,
+  header .badge,
+  header .divider {
+    display: none;
+  }
+  footer {
+    padding: 0 9px;
+    gap: 5px;
+  }
+  .brand .project {
+    max-width: calc(100vw - 524px);
+  }
+}
+@media (max-width: 780px) {
+  header .save:not(.err),
+  .bar .divider,
+  .bar .tool > svg,
+  .track,
+  .progressTitle,
+  footer .zoom {
+    display: none;
+  }
+  .brand .project {
+    max-width: calc(100vw - 434px);
+  }
+  header {
+    padding-right: 137px;
+  }
+  .bar .primary.add {
+    padding: 0 8px;
+    margin-right: 5px;
+  }
+  .topnav,
+  .subnav,
+  .bar {
+    height: 42px;
+  }
+  .bar {
+    padding-block: 4px;
+  }
+}
+
+/* 标题栏为双语入口和窗口按钮预留空间，过长的项目名可截断。 */
+header .brand,
+header .project {
+  min-width: 0;
+}
+header .project {
+  flex-shrink: 1;
+}
+header .save,
+header .branding {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+header .languageBtn {
+  gap: 6px;
+  padding: 0 8px;
+  margin: 0 3px;
+  color: var(--sub);
+  font-size: 13px;
+  height: 30px;
+  border: 1px solid var(--edge);
+}
+header .languageBtn[aria-expanded='true'] {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: var(--rim);
+}
+header .languageBtn svg:last-child {
+  width: 13px;
+  height: 13px;
+}
+.languageOption[aria-checked='true'] {
+  color: var(--blue);
+}
+html:lang(en) .action {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.25;
+  min-height: 33px;
+  height: auto;
+  padding-block: 7px;
+}
+html:lang(en) .fields .inline {
+  flex-wrap: wrap;
+}
+html:lang(en) .rule .inline {
+  flex-wrap: nowrap;
+}
+html:lang(en) .rule select:nth-child(2) {
+  min-width: 143px;
+}
+html:lang(en) .prefs .inline {
+  row-gap: 7px;
+}
+html:lang(en) .foot button {
+  padding-inline: 12px;
+}
+@media (max-width: 1060px) {
+  html:lang(en) .bar .search kbd {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  header .badge,
+  header .brand + .divider {
+    display: none;
+  }
+  header .divider {
+    margin-inline: 3px;
+  }
+}
+@media (max-width: 850px) {
+  header .mediaBtn span {
+    display: none;
+  }
+  header .mediaBtn {
+    padding: 0 7px;
+  }
+  header .languageBtn {
+    padding: 0 6px;
+    gap: 4px;
+  }
+}
+@media (max-width: 725px) {
+  header {
+    padding-left: 7px;
+    gap: 1px;
+  }
+  header .brand {
+    gap: 1px;
+  }
+  header .mediaBtn {
+    border: none;
+    margin: 0;
+  }
+  header .languageBtn {
+    margin: 0;
+  }
+  header .languageBtn svg:last-child {
+    width: 11px;
+  }
+  .bar .tool,
+  .bar .minor {
+    padding-inline: 5px;
+  }
+  .bar button {
+    font-size: 12px;
+  }
+  .bar .search {
+    min-width: 62px;
+  }
+  .bar .search svg {
+    display: none;
+  }
+  .bar .tool {
+    gap: 3px;
+  }
+  footer .minor {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+}
