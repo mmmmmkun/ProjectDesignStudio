@@ -1,4 +1,4 @@
-// 行顺序和单格写入只复制从项目根到目标行的路径。历史存反向动作，撤销与重做共用同一逻辑。
+// 调整行列顺序和单格写入只复制从项目根到目标数组的路径。历史存反向动作，撤销与重做共用同一逻辑。
 function apply(now, op) {
   if (op.snapshot) return { next: op.snapshot, reverse: { snapshot: now } }
   if (typeof op === 'function') {
@@ -12,21 +12,22 @@ function apply(now, op) {
   const sheets = groups[g].sheets.slice(),
     i = sheets.findIndex((x) => x.id === op.sheet)
   if (i < 0) return null
-  const rows = sheets[i].rows.slice()
+  const field = op.kind === 'columnOrder' ? 'cols' : 'rows'
+  const items = sheets[i][field].slice()
   const { from, to, swap, id, other } = op
-  if (rows[from]?.id !== id) return null
+  if (items[from]?.id !== id) return null
   let reverse
-  if (op.kind === 'order') {
-    if (rows[to]?.id !== other || to === from) return null
-    if (swap) [rows[from], rows[to]] = [rows[to], rows[from]]
-    else rows.splice(to, 0, rows.splice(from, 1)[0])
-    reverse = { ...op, from: to, to: from, other: rows[from].id }
+  if (op.kind === 'order' || op.kind === 'columnOrder') {
+    if (items[to]?.id !== other || to === from) return null
+    if (swap) [items[from], items[to]] = [items[to], items[from]]
+    else items.splice(to, 0, items.splice(from, 1)[0])
+    reverse = { ...op, from: to, to: from, other: items[from].id }
   } else {
-    const r = rows[from]
+    const r = items[from]
     reverse = { ...op, value: r.data[op.column] }
-    rows[from] = { ...r, data: { ...r.data, [op.column]: op.value } }
+    items[from] = { ...r, data: { ...r.data, [op.column]: op.value } }
   }
-  sheets[i] = { ...sheets[i], rows }
+  sheets[i] = { ...sheets[i], [field]: items }
   groups[g] = { ...groups[g], sheets }
   return { next: { ...now, groups }, reverse }
 }
@@ -53,6 +54,7 @@ export function reducer(s, action) {
     now: r.next,
     future: undo ? [r.reverse, ...future] : redo ? future.slice(1) : [],
     groupEdit: op.groupEdit,
+    // 列顺序属于表结构，使用完整保存。原生增量接口只处理行顺序和单格值。
     delta: op.kind === 'order' || (op.kind === 'cell' && op.scalar) ? { base: now, order: op } : null,
   }
 }

@@ -425,7 +425,7 @@ function App({ initial, loadCopy, loaded }) {
         </div>
         <div className="divider" />
         <span className="branding">{tr('app')}</span>
-        <span className="badge">V1.0</span>
+        <span className="badge">V1.01</span>
         <div className="grow" />
         <button
           className="mediaBtn"

@@ -93,7 +93,7 @@ async function finish(w, selector = '.writerFoot .primary') {
 }
 async function run() {
   await launch()
-  assert.equal(await page.locator('.badge').innerText(), 'V1.0')
+  assert.equal(await page.locator('.badge').innerText(), 'V1.01')
   const origin = await read(),
     t = active(origin)
   const original = t.rows[0].data[t.cols[5].id]

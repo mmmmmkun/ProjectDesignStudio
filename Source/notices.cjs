@@ -68,7 +68,7 @@ for (const name of [
   summary.push(name + ' ' + pkg.version + '   ' + pkg.license + '   https://www.npmjs.com/package/' + name)
 }
 const output = [
-  '项目编制工坊 V1.0 | Third-party software notices',
+  '项目编制工坊 V1.01 | Third-party software notices',
   'SQLite is in the public domain. https://www.sqlite.org/copyright.html',
   'Microsoft Edge WebView2 Runtime is provided separately on Windows. https://developer.microsoft.com/microsoft-edge/webview2/',
   ...summary,

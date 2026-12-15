@@ -1,6 +1,6 @@
 {
   "productName": "项目编制工坊",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "identifier": "local.gamedesign.workshop.lite",
   "build": {
     "frontendDist": "dist"

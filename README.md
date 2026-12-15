@@ -20,7 +20,7 @@
 
 ## 从哪里开始
 
-**运行 V1.0**　在 [Releases](https://github.com/mmmmmkun/ProjectDesignStudio/releases) 中查找 `ProjectDesignStudio-V1.0-Windows-x64.zip`。如果还没有可下载的程序包，可以按下文的步骤从源码构建。
+**运行 V1.01**　在 [Releases](https://github.com/mmmmmkun/ProjectDesignStudio/releases) 中查找 `ProjectDesignStudio-V1.01-Windows-x64.zip`。如果还没有可下载的程序包，可以按下文的步骤从源码构建。
 
 完整解压程序包后，双击 `项目编制工坊.exe`。请保留随附的 `Templates`、`Examples`、`LICENSE` 和 `ThirdPartyNotices.txt`。
 
@@ -50,12 +50,13 @@
 
 - **自定义表格。** 两级标签页可以增减、改名和拖动排序。点击序号旁的「＋」添加列，可选描述、标签、数字、日期、布尔、文章和图片七种类型。表头随滚动保持可见，底栏统计最左侧布尔列的勾选进度。
 - **标记与查找。** 给 20 种序号颜色和 36 个预制图标写上自己的注释。右键描述格或文章格添加图标，再按图标跨列筛选。要给标签单独配色，打开「编辑列」，点击标签名或色点。
-- **调整顺序。** 清除搜索、筛选和排序后，按住序号拖到另一个序号中央即可交换两行，拖到行间即可插入。按 `Ctrl+Z` 撤销。
+- **调整列顺序。** 按住列标题，拖到另一列标题中央可交换两列，拖到列间的竖线处可插入。按 `Esc` 取消，松手后按 `Ctrl+Z` 撤销。
+- **调整行顺序。** 清除搜索、筛选和排序后，按住序号拖到另一个序号中央即可交换两行，拖到行间即可插入。
 - **在一行里写多篇长文。** 可以将「设计依据」和「测试记录」各设为一列。单击文章格，在独立窗口编辑标题和正文，支持常用 Markdown 格式、阅读预览和正文搜索。
 - **复用表格。** 「保存为模板」将分类、列设置和标记注释保存为 `.gtemplate`，不含条目和图片。下一个项目可以沿用这套结构。
 - **调整界面。** 从六套主题中选择配色，调整字号、行距和强调色。右上角「语言/Language」可切换简体中文和英文，已有项目内容保持原文。
 
-[文章阅读窗口](./Docs/Article.png) · [标签配色](./Docs/TagColors.png) · [图标筛选](./Docs/IconFilter.png) · [外观设置](./Docs/外观设置.png)
+[交换列](./Docs/ColumnSwap.png) · [插入列](./Docs/ColumnInsert.png) · [文章阅读窗口](./Docs/Article.png) · [标签配色](./Docs/TagColors.png) · [图标筛选](./Docs/IconFilter.png) · [外观设置](./Docs/外观设置.png)
 
 ## 保存、备份与分享
 
@@ -102,6 +103,7 @@
 & .\Source\Build.ps1 -Acceptance
 node .\Tests\project.cjs
 node .\Tests\columns.cjs
+node .\Tests\column-drag.cjs
 node .\Tests\templates.cjs
 node .\Tests\templates.cjs --release
 node .\Tests\workshop.cjs
@@ -110,6 +112,7 @@ node .\Tests\creation.cjs
 node .\Tests\language.cjs
 node .\Tests\project.cjs --release
 node .\Tests\columns.cjs --release
+node .\Tests\column-drag.cjs --release
 node .\Tests\large.cjs --release
 node .\Tests\saving.cjs --release
 node .\Tests\creation.cjs --release

@@ -80,11 +80,22 @@ export function useRows({ scroll, visible, rowHeight, cols, prefs, editing, view
   }
   return { lines, measure, revealIndex }
 }
-// 拖动期间仅改变目标提示和滚动位置。松手后按当前行的稳定身份做一次修改。
-export function useRowDrag({ scroll, rows, locked, notify, patch }) {
+// 拖动只更新落点提示。松手时按行或列的稳定身份提交一次，菜单移动列也复用这一操作。
+export function useOrderDrag({ scroll, items, column = false, locked = false, notify, patch }) {
   const stop = useRef(null)
   const suppress = useRef(false)
-  useEffect(() => () => stop.current?.(), [rows, locked])
+  useEffect(() => () => stop.current?.(), [items, locked])
+  function reorder(from, to, swap = false) {
+    if (from === to || !items[from] || !items[to]) return
+    patch({
+      kind: column ? 'columnOrder' : 'order',
+      id: items[from].id,
+      other: items[to].id,
+      from,
+      to,
+      swap,
+    })
+  }
   function start(e, from) {
     if (e.button !== 0 || stop.current) return
     suppress.current = false
@@ -92,7 +103,6 @@ export function useRowDrag({ scroll, rows, locked, notify, patch }) {
       startX = e.clientX,
       startY = e.clientY,
       pointer = e.pointerId
-    const src = rows[from]
     let x = startX,
       y = startY,
       moved = false,
@@ -102,64 +112,89 @@ export function useRowDrag({ scroll, rows, locked, notify, patch }) {
       mode,
       tag
     const clear = () => {
-      if (line) delete line.dataset.drop
+      if (line) {
+        delete line.dataset.drop
+        if (column) line.style.removeProperty('--drop-height')
+      }
       line = null
       mode = null
       target = null
       if (tag) tag.hidden = true
     }
     function hit() {
-      const node = document.elementFromPoint(x, y)?.closest('td.seq')
+      const node = document.elementFromPoint(x, y)?.closest(column ? 'th[data-ordinal]' : 'td.seq')
       if (!node || !pane.contains(node)) {
         clear()
         return
       }
-      const trEl = node.parentElement
-      const i = Number(trEl.dataset.ordinal)
+      const owner = column ? node : node.parentElement
+      const i = Number(owner.dataset.ordinal)
       const box = node.getBoundingClientRect(),
-        ratio = (y - box.top) / box.height
+        ratio = column ? (x - box.left) / box.width : (y - box.top) / box.height
       const action = ratio < 0.25 ? 'before' : ratio > 0.75 ? 'after' : 'swap'
-      const to =
-        action === 'swap'
-          ? i
-          : i + (action === 'after' ? 1 : 0) - (from < i + (action === 'after' ? 1 : 0) ? 1 : 0)
-      if (!Number.isInteger(i) || !rows[to] || to === from) {
+      // 插入缝隙按原顺序编号，移去左边或上方的来源后，后续位置前移一格。
+      const gap = action === 'after' ? i + 1 : i
+      const to = action === 'swap' ? i : gap - (from < gap ? 1 : 0)
+      if (!Number.isInteger(i) || !items[to] || to === from) {
         clear()
         return
       }
-      if (line !== trEl || mode !== action) {
+      if (line !== owner || mode !== action || target?.to !== to) {
         clear()
-        line = trEl
+        line = owner
         mode = action
         line.dataset.drop = action
-        target = { kind: 'order', id: src.id, from, to, swap: mode === 'swap', other: rows[to].id }
+        if (column && action !== 'swap') {
+          const height = Math.min(pane.clientHeight, node.closest('table').offsetHeight)
+          line.style.setProperty('--drop-height', height + 'px')
+        }
+        target = { to, swap: mode === 'swap' }
         tag.textContent =
-          tr(mode === 'swap' ? 'swapRows' : 'insertRow') +
+          tr(target.swap ? (column ? 'swapColumns' : 'swapRows') : 'insertHere') +
           '   ' +
           (from + 1) +
           (mode === 'swap' ? ' ↔ ' : ' → ') +
           (to + 1)
         tag.hidden = false
       }
+      // 列提示放在表头上方，避免遮住目标标题和插入线。
+      const left = column ? x - tag.offsetWidth / 2 : x + 22
+      const top = column ? box.top - tag.offsetHeight - 6 : y - 39
       tag.style.transform =
         'translate(' +
-        Math.min(innerWidth - tag.offsetWidth - 8, x + 22) +
+        Math.max(8, Math.min(innerWidth - tag.offsetWidth - 8, left)) +
         'px,' +
-        Math.max(38, y - 39) +
+        Math.max(38, top) +
         'px)'
     }
     function step() {
       const r = pane.getBoundingClientRect()
-      const top = r.top + 40
-      const dy =
-        y < top + 42
-          ? -Math.min(34, Math.ceil((top + 42 - y) / 2))
-          : y > r.bottom - 48
-            ? Math.min(34, Math.ceil((y - r.bottom + 48) / 2))
-            : 0
-      if (dy && x >= r.left && x <= r.right) {
-        pane.scrollTop += dy
-        hit()
+      if (column) {
+        // 在可滚动列的两端滚动，序号及冻结列表头仍是独立的命中区域。
+        const fixed = pane.querySelector('th.edge') || pane.querySelector('th.seq')
+        const head = fixed.getBoundingClientRect()
+        const left = head.right,
+          right = r.left + pane.clientWidth
+        if (y >= head.top && y < head.bottom && x >= left && x < right) {
+          const dx = x < left + 36 ? x - left - 36 : x > right - 36 ? x - right + 36 : 0
+          if (dx) {
+            const old = pane.scrollLeft
+            pane.scrollLeft += Math.sign(dx) * Math.ceil(Math.abs(dx) / 2)
+            if (old !== pane.scrollLeft) hit()
+          }
+        }
+      } else {
+        const top = r.top + 40
+        const dy =
+          y < top + 42
+            ? -Math.min(34, Math.ceil((top + 42 - y) / 2))
+            : y > r.bottom - 48
+              ? Math.min(34, Math.ceil((y - r.bottom + 48) / 2))
+              : 0
+        if (dy && x >= r.left && x <= r.right) {
+          pane.scrollTop += dy
+          hit()
+        }
       }
       frame = requestAnimationFrame(step)
     }
@@ -180,7 +215,7 @@ export function useRowDrag({ scroll, rows, locked, notify, patch }) {
         tag.className = 'moveHint'
         tag.hidden = true
         document.body.append(tag)
-        document.body.classList.add('movingRow')
+        document.body.classList.add('movingItem')
         pane.setPointerCapture?.(pointer)
         frame = requestAnimationFrame(step)
       }
@@ -198,7 +233,7 @@ export function useRowDrag({ scroll, rows, locked, notify, patch }) {
       clear()
       tag?.remove()
       if (pane.hasPointerCapture?.(pointer)) pane.releasePointerCapture(pointer)
-      document.body.classList.remove('movingRow')
+      document.body.classList.remove('movingItem')
       window.removeEventListener('pointermove', move, true)
       window.removeEventListener('pointerup', finish, true)
       window.removeEventListener('pointercancel', cancel, true)
@@ -215,7 +250,7 @@ export function useRowDrag({ scroll, rows, locked, notify, patch }) {
       }
       const op = target
       cancel()
-      if (op) patch(op)
+      if (op) reorder(from, op.to, op.swap)
     }
     stop.current = cancel
     window.addEventListener('pointermove', move, true)
@@ -224,5 +259,5 @@ export function useRowDrag({ scroll, rows, locked, notify, patch }) {
     window.addEventListener('keydown', escape, true)
     window.addEventListener('blur', cancel)
   }
-  return { start, suppress }
+  return { start, suppress, reorder }
 }

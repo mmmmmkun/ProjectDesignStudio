@@ -1,4 +1,4 @@
-项目编制工坊 V1.0 | Third-party software notices
+项目编制工坊 V1.01 | Third-party software notices
 SQLite is in the public domain. https://www.sqlite.org/copyright.html
 Microsoft Edge WebView2 Runtime is provided separately on Windows. https://developer.microsoft.com/microsoft-edge/webview2/
 adler2 2.0.1   0BSD OR MIT OR Apache-2.0   https://crates.io/crates/adler2/2.0.1

@@ -1,7 +1,7 @@
 import { tr } from '../locale.cjs'
 import { canMark, matchMarks } from './symbols'
 import { FileText, ClipboardPaste, Star, Eraser } from 'lucide-react'
-import { useRows, useRowDrag } from './layout'
+import { useRows, useOrderDrag } from './layout'
 import { Calendar, useLocalDay } from './dates'
 import { dateOps, datePredicate } from '../dates.cjs'
 import { CalendarDays } from 'lucide-react'
@@ -143,7 +143,6 @@ export function Grid({
     [sizing, resize] = useState(null)
   const scroll = useRef(),
     find = useRef(),
-    drag = useRef(),
     focusRef = useRef(),
     reveal = useRef(false)
   const { rows, cols } = t
@@ -198,7 +197,8 @@ export function Grid({
       })
     return visible
   }, [rows, cols, notes, query, rules, order, day, prefs.language])
-  const rowDrag = useRowDrag({ scroll, rows, locked: !!(active || ordering), notify, patch })
+  const rowDrag = useOrderDrag({ scroll, items: rows, locked: !!(active || ordering), notify, patch })
+  const colDrag = useOrderDrag({ scroll, items: cols, column: true, patch })
   const batch = useBatch({ visible, cols, selection, select, edit, active, ordering, notify, valueText })
   const toggleOrder = (id, dir) => {
     sort(id ? { id, dir } : null)
@@ -324,7 +324,7 @@ export function Grid({
     })
   }
   const shift = (a, b) => {
-    edit((s) => s.cols.splice(b, 0, s.cols.splice(a, 1)[0]))
+    colDrag.reorder(a, b)
     close()
   }
   useLayoutEffect(() => {
@@ -1100,24 +1100,18 @@ export function Grid({
                 return (
                   <th
                     key={c.id}
+                    data-ordinal={i}
                     className={cls(i) + (ordered || filtered ? ' marking' : '')}
                     style={sticky(i)}
                   >
                     <button
                       className="head"
-                      draggable
-                      onDragStart={(e) => {
-                        drag.current = i
-                        e.dataTransfer.setData('text/plain', c.name)
+                      draggable={false}
+                      onPointerDown={(e) => colDrag.start(e, i)}
+                      title={c.name + ' · ' + tr(types[c.type]) + ' · ' + tr('columnDragTip')}
+                      onClick={(e) => {
+                        if (!e.detail || !colDrag.suppress.current) show('header', e, { cid: c.id })
                       }}
-                      onDragOver={(e) => e.preventDefault()}
-                      onDragEnd={() => (drag.current = null)}
-                      onDrop={() => {
-                        if (drag.current != null) shift(drag.current, i)
-                        drag.current = null
-                      }}
-                      title={c.name + ' · ' + tr(types[c.type])}
-                      onClick={(e) => show('header', e, { cid: c.id })}
                     >
                       <I />
                       <span className="cut">{c.name}</span>

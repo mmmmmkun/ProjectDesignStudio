@@ -29,8 +29,12 @@
 .grid .index {
   touch-action: none;
 }
-.movingRow,
-.movingRow * {
+.grid th[data-ordinal] .head {
+  cursor: grab;
+  touch-action: none;
+}
+.movingItem,
+.movingItem * {
   cursor: grabbing !important;
   user-select: none;
 }
@@ -50,6 +54,26 @@
 }
 .moveHint[hidden] {
   display: none;
+}
+.grid th[data-drop='swap'] .head {
+  background: var(--tint);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.grid th[data-drop='before']::after,
+.grid th[data-drop='after']::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  height: var(--drop-height);
+  width: 3px;
+  background: var(--blue);
+}
+.grid th[data-drop='before']::after {
+  left: 0;
+}
+.grid th[data-drop='after']::after {
+  right: 0;
 }
 .grid tr[data-drop='swap'] td {
   background: var(--tint);

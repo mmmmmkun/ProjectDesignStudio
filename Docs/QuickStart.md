@@ -1,4 +1,4 @@
-# Project Design Studio V1.0
+# Project Design Studio V1.01
 
 [Project overview](../README.en.md) · [中文使用说明](使用说明.md)
 
@@ -28,8 +28,10 @@ Click a header and choose **Edit column**. The dialog shows the current type. Se
 
 For a Tags column, click a tag name or its colored dot to preview one of 20 colors. Use **Automatic** to restore the default. Save your changes to apply the color to the table, dropdown and filter. Each column keeps its own colors, including in templates. Excel exchanges the tag values only.
 
-## Reorder rows and manage deadlines
+## Reorder columns and rows, and manage deadlines
 
+- Drag a column header onto the center of another header to swap the two columns. Drop it at the vertical line to insert it before or after a column. Hold near the left or right edge of the scrollable headers to scroll. Press Esc to cancel or Ctrl+Z to undo. Column widths, types, icons and values move together. You can move columns while searching, filtering or sorting.
+  [Swap preview](ColumnSwap.png) · [Insertion preview](ColumnInsert.png)
 - Drag one number onto the center of another to swap the two rows. Drop on the line between rows to insert. Hover near the top or bottom to scroll. Press Esc to cancel or Ctrl+Z to undo. Clear any active search, filter and sort first.
 - An empty Date cell suggests today. Confirm to store the date or cancel to leave it blank. You can also set a column to fill today's date when adding a row.
 - Filter by an exact date, dates before or after a given day, an inclusive range, a month or a year. Combine a deadline before today with an unchecked completion column to see overdue tasks. Weeks start on Monday. The next and past seven days both exclude today.

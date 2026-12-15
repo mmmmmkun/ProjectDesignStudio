@@ -20,7 +20,7 @@ That’s why I decided to open source the project.
 
 ## Getting started
 
-**Run V1.0.** Look for `ProjectDesignStudio-V1.0-Windows-x64.zip` on the [Releases page](https://github.com/mmmmmkun/ProjectDesignStudio/releases). If a Windows package isn't available yet, see the build instructions below.
+**Run V1.01.** Look for `ProjectDesignStudio-V1.01-Windows-x64.zip` on the [Releases page](https://github.com/mmmmmkun/ProjectDesignStudio/releases). If a Windows package isn't available yet, see the build instructions below.
 
 Extract the whole archive and run `项目编制工坊.exe`. Keep `Templates`, `Examples`, `LICENSE`, and `ThirdPartyNotices.txt` alongside the executable. The app requires Windows x64 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). You can run it without developer tools or Excel. The current build is unsigned.
 
@@ -50,12 +50,13 @@ For example, when planning an exhibition, filter the due date (预计完成日�
 
 - **Customize each sheet.** Add, rename, or reorder tabs at either level. Click **+** beside the row numbers to add a Text, Tags, Number, Date, Boolean, Article, or Image column. Headers stay visible as you scroll. The footer tracks the first Boolean column from the left.
 - **Mark and find entries.** Give your own meanings to 20 row colors and 36 built-in icons. Right-click a text or article cell to add an icon, then filter across columns to find it. To color an individual tag, choose **Edit column** and click its name or color dot.
+- **Reorder columns.** Drag a header onto the center of another header to swap columns, or drop it at the vertical line between headers to insert it there. Press `Esc` to cancel or `Ctrl+Z` to undo.
 - **Reorder rows.** Clear any search, filters, and sorting. Drag a row number onto the center of another to swap them, or drop it between rows to insert. Press `Ctrl+Z` to undo.
 - **Keep several articles on one row.** Give design decisions and test notes their own Article columns. Click a cell to edit the title and body in a separate window with basic Markdown formatting, a reading view, and text search.
 - **Reuse a layout.** Save a `.gtemplate` to keep the tabs, column settings, and notes for colors and icons. Entries and images stay in the original project.
 - **Adjust the interface.** Choose from six themes and customize the font size, row spacing, and accent color. Use **语言/Language** to switch between English and Simplified Chinese.
 
-[Article reader](./Docs/Article.png) · [Tag colors](./Docs/TagColors.png) · [Icon filters](./Docs/IconFilter.png) · [Appearance](./Docs/外观设置.png)
+[Swap columns](./Docs/ColumnSwap.png) · [Insert a column by dragging](./Docs/ColumnInsert.png) · [Article reader](./Docs/Article.png) · [Tag colors](./Docs/TagColors.png) · [Icon filters](./Docs/IconFilter.png) · [Appearance](./Docs/外观设置.png)
 
 ## Save, back up, and share
 
@@ -104,6 +105,7 @@ Complete the release build first, then run these commands from the repository ro
 & .\Source\Build.ps1 -Acceptance
 node .\Tests\project.cjs
 node .\Tests\columns.cjs
+node .\Tests\column-drag.cjs
 node .\Tests\templates.cjs
 node .\Tests\templates.cjs --release
 node .\Tests\workshop.cjs
@@ -112,6 +114,7 @@ node .\Tests\creation.cjs
 node .\Tests\language.cjs
 node .\Tests\project.cjs --release
 node .\Tests\columns.cjs --release
+node .\Tests\column-drag.cjs --release
 node .\Tests\large.cjs --release
 node .\Tests\saving.cjs --release
 node .\Tests\creation.cjs --release
